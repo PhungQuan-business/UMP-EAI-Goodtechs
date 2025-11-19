@@ -1,0 +1,61 @@
+version: '3.8'
+services:
+  minio:
+    container_name: minio
+    image: minio/minio:RELEASE.2025-02-28T09-55-16Z
+    environment:
+      MINIO_ACCESS_KEY: minio
+      MINIO_SECRET_KEY: minio123
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    depends_on:
+      - postgres
+    networks:
+      - event-network
+    volumes:
+      - minio_data:/data
+    restart: unless-stopped
+
+  postgres:
+    container_name: postgres
+    image: postgres:alpine
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+    ports:
+      - "5432:5432"
+    networks:
+      - event-network
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  pgadmin:
+    image: dpage/pgadmin4:9.0.0 # Official pgAdmin 4 image
+    container_name: pgadmin_ui  # Name for the container
+    environment:
+      PGADMIN_DEFAULT_EMAIL: quan-airc@gmail.com  # pgAdmin login email
+      PGADMIN_DEFAULT_PASSWORD: admin  # pgAdmin login password
+      PGADMIN_CONFIG_SERVER_MODE: "False"  # Optional: Run in single-user mode
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"  # Optional: Simplify login
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin  # Persist pgAdmin config
+    ports:
+      - "8082:80"  # Expose pgAdmin web UI (port 80 inside container mapped to 8080 on host)
+    depends_on:
+      - postgres  # Ensure PostgreSQL starts first
+    networks:
+      - event-network  # Shared network with PostgreSQL
+    restart: unless-stopped  # Restart policy for reliability
+
+networks:
+  event-network:
+    driver: bridge  # Default network type for service communication
+
+volumes:
+  minio_data:
+  postgres_data:
+  pgadmin_data:

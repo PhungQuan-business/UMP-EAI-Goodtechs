@@ -1,0 +1,19 @@
+# Core framework
+streamlit
+
+# Database connection
+psycopg2-binary
+sqlalchemy
+pandas
+
+# Image handling
+Pillow
+requests
+
+# Charting & analysis (for Module 2)
+matplotlib
+plotly
+seaborn
+
+# Utilities
+numpy

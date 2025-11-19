@@ -1,0 +1,14 @@
+# Astro Runtime includes the following pre-installed providers packages: https://www.astronomer.io/docs/astro/runtime-image-architecture#provider-packages
+python-dotenv
+pandas
+numpy
+gdown==5.2.*
+minio
+boto3
+psycopg[binary,pool]
+opencv-python
+SQLAlchemy
+pillow
+ImageHash
+scikit-image
+matplotlib

@@ -1,0 +1,5 @@
+file,sharpness,sharp_pass,snr,snr_pass,exposure_pass,wb_pass,wb_ratios,duplicate_pass,ext,metadata_pass,overall_pass
+front_down-raw.JPG,15.17,False,8.18,True,True,False,"[np.float64(0.84), np.float64(0.91), np.float64(1.25)]",True,.JPG,True,False
+front_down-dyed.JPG,15.58,False,6.31,False,True,False,"[np.float64(0.9), np.float64(0.84), np.float64(1.26)]",True,.JPG,True,False
+front_down-raw-copy.JPG,40.69,False,10.54,True,True,False,"[np.float64(0.85), np.float64(0.94), np.float64(1.21)]",True,.JPG,True,False
+front_neutral-raw-copy.JPG,38.68,False,12.47,True,True,True,"[np.float64(0.91), np.float64(0.94), np.float64(1.15)]",True,.JPG,True,False
